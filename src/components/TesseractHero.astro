@@ -1,12 +1,13 @@
 ---
 // The home hero (spec §7, §9.1 row 1): the dark HeroStage with the pill, the
 // icon (always Default) and h1 on one row, the tagline, the lead, the hero CTA
-// (§8) and the line under it. No annotations, labels or animation.
+// (§8), the line under it and the demo video (issue #33). No annotations or labels.
 import { APP_NAME, MIN_MACOS, RELEASE_STATE, SHOW_LAUNCH_PILL, TAGLINE } from '../config';
 import { heroCopy } from '../lib/release-copy';
 import AppIcon from './AppIcon.astro';
 import EyebrowPill from './EyebrowPill.astro';
 import HeroStage from './HeroStage.astro';
+import HeroVideo from './HeroVideo.astro';
 import PrimaryCta from './PrimaryCta.astro';
 
 const hero = heroCopy({ releaseState: RELEASE_STATE, showLaunchPill: SHOW_LAUNCH_PILL, minMacOS: MIN_MACOS });
@@ -14,7 +15,7 @@ const hero = heroCopy({ releaseState: RELEASE_STATE, showLaunchPill: SHOW_LAUNCH
 
 <HeroStage labelledby="hero-title">
   <EyebrowPill text={hero.pill} />
-  <div class="mt-5 flex items-center justify-center gap-3.5 lg:mt-[22px] lg:justify-start lg:gap-[18px]">
+  <div class="mt-5 flex items-center justify-center gap-3.5 lg:mt-[22px] lg:gap-[18px]">
     <AppIcon size={72} appearance="default" loading="eager" class="h-14 w-14 lg:h-[72px] lg:w-[72px]" />
     <h1 id="hero-title" class="text-[46px] leading-[1.02] font-bold tracking-[-0.033em] text-hero-ink lg:text-7xl">
       {APP_NAME}
@@ -26,7 +27,7 @@ const hero = heroCopy({ releaseState: RELEASE_STATE, showLaunchPill: SHOW_LAUNCH
     {TAGLINE}
   </p>
   <p
-    class="mx-auto mt-3.5 max-w-[560px] text-lg leading-normal text-hero-ink-2 lg:mx-0 lg:mt-[18px] lg:max-w-[540px] lg:text-[21px] contrast-more:text-white"
+    class="mx-auto mt-3.5 max-w-[560px] text-lg leading-normal text-hero-ink-2 lg:mt-[18px] lg:max-w-[540px] lg:text-[21px] contrast-more:text-white"
   >
     Copied something from a browser, a terminal or an AI agent? TesserClip opens straight to it in a plain‑text
     editor. Fix it, copy it, and paste it where it belongs.
@@ -39,4 +40,13 @@ const hero = heroCopy({ releaseState: RELEASE_STATE, showLaunchPill: SHOW_LAUNCH
     )
   }
   <p class="mt-3.5 text-sm leading-[1.6] text-hero-ink-3 lg:mt-4 contrast-more:text-white">{hero.requirementLine}</p>
+  <HeroVideo
+    slot="media"
+    name="tesserclip-demo"
+    width={1440}
+    height={760}
+    label="A TesserClip window: the blanks in a copied command are filled in, the blank lines in a checklist are removed, and Markdown becomes HTML."
+    class="mx-auto mt-6 w-full max-w-[960px] lg:mt-8"
+    videoClass="drop-shadow-[0_24px_60px_rgb(130_70_220/0.45)]"
+  />
 </HeroStage>

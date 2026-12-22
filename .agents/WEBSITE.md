@@ -376,7 +376,7 @@ Each component lives in `src/components/` and is built from the design HTML’s 
 | `TestFlightButton` | hero, footer | Two variants. **Hero (dark stage):** a white pill (min 50 px tall) with atleast.app’s TestFlight glyph in TesserClip purple and the one-line label “Join the beta on TestFlight”. **Footer:** outlined on `surface`, with two lines, “Join the beta on” / “TestFlight”. Both open in a new tab with `rel="noopener noreferrer"`, and both have the accessible name “Join the beta on TestFlight” |
 | `AppStoreBadge` | released state | Apple’s official Mac App Store badge in a `<picture>`: black in light mode and white in dark mode. **On the dark hero card it’s always the white badge.** Unmodified, at least 40 px tall, alt “Download on the Mac App Store” |
 | `EyebrowPill` | hero | A pill with a dot. Copy comes from §8. On the hero card it uses `--hero-line` and `--hero-ink-2`, with a `--hero-accent` dot |
-| `TesseractHero` | home | The dark hero card (`max-w-6xl`, `--hero-bg` with the two glows, radius 32 / 28). It holds `EyebrowPill`, the icon and h1 on one row, the tagline, the lead, the hero `TestFlightButton` (or the white `AppStoreBadge`), the line under the CTA, and the **static** tesseract image (`designs/assets/tesseract/tesseract-hero-*.png`) through `astro:assets` with explicit size, `alt=""` and `aria-hidden="true"`. Optionally a faint 56 px grid behind the art, masked to the glow. No animation, annotations or face labels. `color-scheme: dark` on the card |
+| `TesseractHero` | home | The dark hero card (`max-w-6xl`, `--hero-bg` with the two glows, radius 32 / 28). It holds `EyebrowPill`, the icon and h1 on one row, the tagline, the lead, the hero `TestFlightButton` (or the white `AppStoreBadge`), the line under the CTA, and `HeroVideo` across the card below them. A faint 56 px grid sits behind the video, masked to the glow. No annotations or face labels. The static tesseract stays on the press key-art card only. `color-scheme: dark` on the card |
 | `WindowRoom` | home | The editor screenshot as the back face of a projected cube: four SVG wall polygons (`--wall-from/to`, `--wire` edges) at 1080∶740, with the screenshot at 70 % width. Wall labels are real text, `aria-hidden`: New Window from Clipboard ⌘N · Edit ▸ Substitutions · Undo ⌘Z · Find ⌘F · Plain text. No files. One glass callout chip, “Copy All ⇧⌘C”, points at the toolbar button. Below `md` the walls, labels and chip hide, and it falls back to the `Stage` panel |
 | `ProjectedFrame` | home safe-edits row | The same projection, shallower (600∶411), around a screenshot: lines and wall tints only, never a 3D tilt |
 | `Stage` | help figures, `WindowRoom` below `md` | The gradient panel (`--stage-from` → `--stage-to`) holding a window cutout |
@@ -451,7 +451,7 @@ Designs: the `01-home-*` renders show beta. There’s no released-state render o
 
 | # | Section | Content |
 |---|---|---|
-| 1 | Hero | `TesseractHero` (dark in both schemes). Copy, in order: pill (§8); the icon (72 px, Default) and h1 “TesserClip” on one row; tagline “Fix copied text before you paste it.”; lead “Copied something from a browser, a terminal or an AI agent? TesserClip opens straight to it in a plain‑text editor. Fix it, copy it, and paste it where it belongs.”; the hero CTA (§8); the line under the CTA (§8). The static tesseract art is on the right at `lg` and up, and under the CTA below `lg` |
+| 1 | Hero | `TesseractHero` (dark in both schemes). Copy, in order: pill (§8); the icon (72 px, Default) and h1 “TesserClip” on one row; tagline “Fix copied text before you paste it.”; lead “Copied something from a browser, a terminal or an AI agent? TesserClip opens straight to it in a plain‑text editor. Fix it, copy it, and paste it where it belongs.”; the hero CTA (§8); the line under the CTA (§8). Everything is centred, with the demo video (`HeroVideo`, at most 960 px wide) under the CTA at every width |
 | 2 | Window room | `WindowRoom`, straight after the hero with **no heading**, so it shows on the first screen. `01-editor-window.png`, alt text: “A TesserClip window showing copied release notes, ready to edit.” The section is labelled “TesserClip window” (`aria-label`) |
 | 2b | Copy sources (bg band, no top padding) | h2 “From the browser, the terminal or an AI agent.”, lead “What you copy is rarely ready to paste. Fix it in TesserClip first, then paste it where it’s going.”, then three `FeatureCard`s: From a web page (`browser`) · From the terminal (`terminal`) · From an AI agent (`agent`) |
 | 3 | Features (surface band) | h2 “Made for the moment between copy and paste.” and its lead, then a 3 × 2 grid of six `FeatureCard`s with `IconTile` line icons: Opens to your last copy · Every window is its own draft · A plain‑text editor · Copy All ⇧⌘C · Asks before losing edits · Knows when there’s new text (copy from the design) |
@@ -463,7 +463,7 @@ Designs: the `01-home-*` renders show beta. There’s no released-state render o
 
 **Fold targets** (measured in the designs, see §16):
 - At 1280×800, the hero CTA’s bottom edge is at or above 700 px.
-- At 1440×900, the top edge of the window-room screenshot is inside the viewport.
+- At 1440×900, the top edge of the hero video is inside the viewport.
 - At 390×844, the hero CTA is fully visible.
 
 Changes from the design: none, beyond wiring the CTAs to config.
@@ -702,8 +702,8 @@ Adapt atleast.app’s `scripts/generate-press-kit-zip.js`:
   - The TestFlight button’s accessible name is “Join the beta on TestFlight”.
 - **`Kbd`** gives screen readers a spelled-out label (“Shift Command C”).
 - **Links:** external links that open a new tab say so to assistive tech (visually hidden “(opens in a new tab)”). Link text never reads only “click here”.
-- **Reduced motion:** with `prefers-reduced-motion: reduce`, turn off all transitions and animations, including hover fades and `<details>` marker rotation. The site has no autoplaying media.
-- **No hero motion.** The tesseract is a static image in every mode. No spin, no scroll-driven or hover 3D, and no animated decoration anywhere.
+- **Reduced motion:** with `prefers-reduced-motion: reduce`, turn off all transitions and animations, including hover fades and `<details>` marker rotation. The only video is `HeroVideo` on the home page. Its script never starts it with Reduce Motion on, so the poster shows until the visitor presses Play.
+- **The demo video is the only motion in the hero** (Leo, 2026-12-22, issue #33). It’s silent, loops, and always has a Pause button (WCAG 2.2.2). The tesseract is a static image everywhere: no spin, no scroll-driven or hover 3D, and no animated decoration.
 - **Decorative 3D and line art is hidden:** the hero and press art, the window-room walls and labels, the projected frames, `TesseractMark`, the privacy card drawing and the 404 drawing are `aria-hidden="true"` or `alt=""`. The h1 carries the meaning. The press key-art tile is the exception: it’s a download, so it has descriptive alt text.
 - **Reduced transparency:** with `prefers-reduced-transparency: reduce`, every `backdrop-filter` surface (the nav and the window-room chip) becomes solid (`brand-bg` and `brand-elevated`).
 - **Increased contrast:** with `prefers-contrast: more`:
@@ -732,8 +732,9 @@ Adapt atleast.app’s `scripts/generate-press-kit-zip.js`:
   - No render-blocking third-party requests.
   - JS shipped to any page is at most 5 KB (zero is the target).
   - CSS is at most 30 KB gzipped.
-  - The hero tesseract image and the window-room screenshot are served as WebP or AVIF with explicit `width`/`height`. `fetchpriority="high"` goes on the window-room screenshot only (the h1 is the expected LCP element). The hero art loads eagerly, and everything else uses `loading="lazy"`.
-  - The hero art is one image, not a live CSS 3D rig.
+  - The press tesseract image and the window-room screenshot are served as WebP or AVIF with explicit `width`/`height`. `fetchpriority="high"` goes on the window-room screenshot only (the h1 is the expected LCP element). The hero art loads eagerly, and everything else uses `loading="lazy"`.
+  - The tesseract is one image, not a live CSS 3D rig.
+  - The hero video is self-hosted in `public/demo/`, `preload="none"`, with a WebP poster and explicit `width`/`height`. Keep each file under 1.5 MB.
 - Screenshots go through `astro:assets` (`<Picture>`) with responsive `widths`, so layout shift stays at 0.
 
 ### `lighthouserc.json` (non-normative)
@@ -811,7 +812,7 @@ Run this before each PR. Wave 2 runs all of it across the site. Put the results 
   - At 1440×900, the window-room screenshot’s top edge is < 900 px.
   - At 390×844, the hero CTA’s bottom edge is < 844 px.
 - [ ] The hero card is dark in both schemes, and every other section follows the scheme.
-- [ ] Nothing animates in the hero, with Reduce Motion on or off.
+- [ ] The hero video plays silently, its Pause button works, and nothing else in the hero animates. With Reduce Motion on, only the poster shows.
 - [ ] With `prefers-reduced-transparency: reduce` and with `prefers-contrast: more` (Chromium: CDP `Emulation.setEmulatedMedia`; Playwright `contrast: 'more'`), the nav and chip have no `backdrop-filter`, and the §13 contrast fallbacks apply.
 - [ ] No request loads a font file (`grep -r "@font-face" dist/` finds nothing).
 - [ ] Each of the three `RELEASE_STATE` values renders the §8 table correctly. In released, the hero shows the white App Store badge in both schemes.
@@ -844,7 +845,7 @@ These are out of scope for v1 (D14, D25, D7):
 - A theme toggle (the site follows the system)
 - A release notes or changelog page, an appcast or downloads (Stewed-only features)
 - A launch banner. It’s available as a pattern from month.bar, but not built until Leo asks.
-- Video and animated hero media
+- Third-party video embeds, video with sound, and animated hero art other than the demo video
 
 ---
 

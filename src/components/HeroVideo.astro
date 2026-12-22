@@ -1,0 +1,51 @@
+---
+// A silent, looping demo of the app with a transparent background (issue #33).
+// It has no `autoplay` attribute: /scripts/hero-video.js starts it, and only when
+// Reduce Motion is off. Without JS or with Reduce Motion on, the poster shows.
+//
+// Source order matters. Safari shows VP9 alpha as black, so the HEVC file comes
+// first, typed as QuickTime so that Chrome and Firefox skip it and use the WebM.
+interface Props {
+  /** File name in public/demo/, without the extension. */
+  name: string;
+  width: number;
+  height: number;
+  /** Describes what the video shows. */
+  label: string;
+  class?: string;
+  videoClass?: string;
+}
+
+const { name, width, height, label, class: className, videoClass } = Astro.props;
+const base = `/demo/${name}`;
+---
+
+<div class:list={['relative', className]} data-hero-video>
+  <video
+    class:list={['block h-auto w-full', videoClass]}
+    width={width}
+    height={height}
+    poster={`${base}-poster.webp`}
+    muted
+    loop
+    playsinline
+    preload="none"
+    aria-label={label}
+  >
+    <source src={`${base}.mov`} type={'video/quicktime; codecs="hvc1"'} />
+    <source src={`${base}.webm`} type={'video/webm; codecs="vp9"'} />
+    <source src={`${base}.mp4`} type="video/mp4" />
+  </video>
+  <button
+    type="button"
+    hidden
+    data-hero-video-toggle
+    aria-label="Pause the demo"
+    class="absolute right-3 bottom-3 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/60 text-white transition-colors hover:bg-black/80 contrast-more:border-white contrast-more:bg-black [&[hidden]]:hidden"
+  >
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+      <path data-icon="pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path>
+      <path data-icon="play" d="M8 5l11 7-11 7z" style="display:none"></path>
+    </svg>
+  </button>
+</div>
