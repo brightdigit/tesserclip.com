@@ -18,6 +18,7 @@ A running log of Leo’s corrections and standing always/never directives for th
 - 2026-10-31 — Help URLs baked into the app (`/help`, `/help/clipboard-permission`) must never 404. Don’t move or rename them, and keep them in the link check’s required paths.
 - 2026-10-31 — CI runs on `pull_request` only. The one push trigger is the GitHub Pages deploy on `main`.
 - 2026-10-31 — Support is email only (`support@tesserclip.com`) while `REPO_PUBLIC` is `false`. Press reuses the support address, and there is no `press@`.
-- 2026-11-02 — Visual direction is the round-2 A1 Tesseract hybrid per REVIEW.md: static dark hero card, system fonts, no hero animation; A2 Depth stack and A3 Unfold were rejected.
+- 2026-11-02 — Visual direction is the round-2 A1 Tesseract hybrid per REVIEW.md: dark hero card, system fonts, static tesseract; A2 Depth stack and A3 Unfold were rejected.
 - 2026-11-03 — Hide the site from search engines for now: keep `SEARCH_INDEXING = false` (every page `noindex, nofollow`) until Leo says to go public. Don’t block crawling in `robots.txt`.
 - 2026-11-03 — The site uses Plausible (`ANALYTICS = { provider: 'plausible', domain: 'tesserclip.com' }`, `script.outbound-links.js`, as on atleast.app). The privacy page must say so: cookieless, no stored IP and no advertising. Supersedes the 2026-10-31 “no analytics” note.
+- 2026-12-22 — The home hero has a silent looping demo video under the copy (`HeroVideo`, issue #33). This supersedes the 2026-11-02 “no hero animation” note. The tesseract itself never animates.
